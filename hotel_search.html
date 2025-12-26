@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hotel Search</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg lux-navbar fixed-top">
+  <div class="container">
+    <a class="navbar-brand logo" href="index.html">ixigo<span>Lux</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="index.html">Trains</a></li>
+        <li class="nav-item"><a class="nav-link" href="flight.html">Flights</a></li>
+        <li class="nav-item"><a class="nav-link active" href="hotel.html">Hotels</a></li>
+        <li class="nav-item ms-lg-3"><a class="nav-link btn-login" href="login.html">Login / Sign up</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="page container">
+  <main class="results">
+
+      <div id="hotelList">
+        <!-- Hotel cards rendered by JS -->
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const hotels = [
+  {name:"The Grand Delhi", city:"Delhi", rating:"5 Star", price:8000},
+  {name:"Comfort Stay Mumbai", city:"Mumbai", rating:"4 Star", price:4500},
+  {name:"Budget Inn Pune", city:"Pune", rating:"3 Star", price:2000},
+  {name:"The Grand Delhi", city:"Delhi", rating:"5 Star", price:8000},
+  {name:"Comfort Stay Mumbai", city:"Mumbai", rating:"4 Star", price:4500},
+  {name:"Budget Inn Pune", city:"Pune", rating:"3 Star", price:2000},
+  {name:"The Grand Delhi", city:"Delhi", rating:"5 Star", price:8000},
+  {name:"Comfort Stay Mumbai", city:"Mumbai", rating:"4 Star", price:4500},
+  {name:"Budget Inn Pune", city:"Pune", rating:"3 Star", price:2000},
+];
+
+function renderHotels(list) {
+  const container = document.getElementById("hotelList");
+  container.innerHTML = "";
+  list.forEach(h => {
+    container.innerHTML += `
+      <article class="train-card">
+        <div class="train-top">
+          <div class="train-info">
+            <h4>${h.name}</h4>
+            <span>${h.city} - ${h.rating}</span>
+          </div>
+          <div class="train-fare">
+            <div class="price">₹${h.price}</div>
+          </div>
+        </div>
+      </article>
+    `;
+  });
+}
+
+renderHotels(hotels);
+</script>
+
+<footer class="footer">
+  © 2025 Luxury Travel Technologies
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+</body>
+</html>
